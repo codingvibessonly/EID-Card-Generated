@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid ul Fitr - The Golden Journey</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Playfair+Display:ital@0;1&family=Amiri&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2canvas for download -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-glow: #F4C430;
+            --deep-green: #051818;
+            --emerald: #0f3d3d;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--emerald), var(--deep-green));
+            color: white;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* --- Background Islamic Pattern --- */
+        .islamic-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M40 0L45 15L60 15L48 25L53 40L40 30L27 40L32 25L20 15L35 15L40 0ZM40 80L35 65L20 65L32 55L27 40L40 50L53 40L48 55L60 65L45 65L40 80Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* --- Page Management --- */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Typography --- */
+        h1.title-anim {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: textReveal 2s forwards 0.5s;
+        }
+
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Buttons --- */
+        .btn-luxury {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            margin: 10px;
+        }
+
+        .btn-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 0; height: 100%;
+            background: var(--gold);
+            z-index: -1;
+            transition: 0.4s;
+        }
+
+        .btn-luxury:hover::before { width: 100%; }
+        .btn-luxury:hover { color: var(--deep-green); box-shadow: 0 0 20px var(--gold); }
+
+        /* --- Page 1: Intro --- */
+        .moon-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 20px;
+        }
+        .moon {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: -25px 25px 0 0 var(--gold);
+            animation: moonGlow 4s infinite alternate;
+        }
+        @keyframes moonGlow {
+            from { box-shadow: -25px 25px 0 0 var(--gold); filter: drop-shadow(0 0 10px var(--gold)); }
+            to { box-shadow: -25px 25px 0 0 var(--gold-glow); filter: drop-shadow(0 0 30px var(--gold-glow)); }
+        }
+
+        /* --- Page 2: Wishes --- */
+        .wish-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.5s;
+            cursor: pointer;
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .wish-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+        }
+        .wish-icon { font-size: 3rem; color: var(--gold); margin-bottom: 20px; }
+        .wish-text { font-style: italic; font-size: 1.2rem; }
+
+        /* --- Page 3: Eidi Generator --- */
+        .eidi-form {
+            background: var(--glass);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+        .input-gold {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px;
+            width: 100%;
+            margin-bottom: 20px;
+            font-family: 'Cinzel', serif;
+        }
+        .input-gold:focus { outline: none; border-bottom-color: var(--gold); }
+
+        /* --- Page 4: Final Card Display --- */
+        .final-card-container {
+            perspective: 1000px;
+            margin: 20px;
+        }
+        
+        #finalCard {
+            width: 500px;
+            max-width: 90vw;
+            background: linear-gradient(135deg, #1a2a2a 0%, #0d1f1f 50%, #1a2a2a 100%);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(212, 175, 55, 0.3);
+            animation: cardFlip 1s ease-out;
+        }
+
+        @keyframes cardFlip {
+            0% { transform: rotateY(90deg) scale(0.5); opacity: 0; }
+            100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+
+        #finalCard::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            animation: rotateBg 20s linear infinite;
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-header-decoration {
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+            margin: 10px 0;
+        }
+
+        .card-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--gold-glow);
+            margin: 15px 0;
+            direction: rtl;
+        }
+
+        .card-to-from {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .card-to-from div {
+            flex: 1;
+        }
+
+        .card-to-from .label {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card-to-from .name {
+            font-size: 1.5rem;
+            font-family: 'Cinzel', serif;
+            color: white;
+        }
+
+        .card-message {
+            font-style: italic;
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin: 25px 0;
+            padding: 20px;
+            border-left: 3px solid var(--gold);
+            border-right: 3px solid var(--gold);
+        }
+
+        .card-footer-decoration {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .card-actions {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-action {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+        }
+
+        .btn-download {
+            background: var(--gold);
+            color: var(--deep-green);
+        }
+        .btn-download:hover {
+            background: var(--gold-glow);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            transform: translateY(-3px);
+        }
+
+        .btn-facebook {
+            background: #1877F2;
+            color: white;
+        }
+        .btn-facebook:hover {
+            background: #0d5bba;
+            transform: translateY(-3px);
+        }
+
+        .btn-print {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        .btn-print:hover {
+            background: white;
+            color: var(--deep-green);
+            transform: translateY(-3px);
+        }
+
+        /* --- Navigation Dots --- */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active { background: var(--gold); transform: scale(1.3); }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1.title-anim { font-size: 4rem; }
+            .card-title { font-size: 2.5rem; }
+            .card-to-from { flex-direction: column; gap: 15px; }
+            #finalCard { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Pattern & Stars -->
+    <div class="islamic-pattern"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation Dots -->
+    <div class="nav-dots">
+        <div class="dot active" onclick="goToPage(1)"></div>
+        <div class="dot" onclick="goToPage(2)"></div>
+        <div class="dot" onclick="goToPage(3)"></div>
+        <div class="dot" onclick="goToPage(4)"></div>
+    </div>
+
+    <!-- PAGE 1: INTRO -->
+    <section id="page1" class="page-section active">
+        <div class="moon-container">
+            <div class="moon"></div>
+        </div>
+        <h1 class="title-anim">Eid Mubarak</h1>
+        <p class="text-white-50 fs-4 mb-5" style="opacity: 0; animation: textReveal 2s forwards 1.5s;">
+            May your life be as bright as the crescent moon.
+        </p>
+        <button class="btn-luxury" onclick="goToPage(2)" style="opacity: 0; animation: textReveal 2s forwards 2.5s;">
+            Enter Celebration <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+    </section>
+
+    <!-- PAGE 2: WISHES GALLERY -->
+    <section id="page2" class="page-section">
+        <h2 class="text-center mb-5" style="font-family: 'Cinzel'; color: var(--gold);">Select a Wish</h2>
+        <div class="row g-4 w-100" style="max-width: 1200px;">
+            <div class="col-md-4">
+                <div class="wish-card" onclick="selectWish(this)">
+                    <i class="fas fa-mosque wish-icon"></i>
+                    <p class="wish-text">"May the divine blessings of Allah bring you hope, faith, and joy on Eid ul-Fitr and forever."</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="wish-card" onclick="selectWish(this)">
+                    <i class="fas fa-heart wish-icon"></i>
+                    <p class="wish-text">"Sending you warm wishes on Eid. May you have a wonderful time with your family."</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="wish-card" onclick="selectWish(this)">
+                    <i class="fas fa-star wish-icon"></i>
+                    <p class="wish-text">"Eid Mubarak! May Allah accept your fasting and prayers and grant you success."</p>
+                </div>
+            </div>
+        </div>
+        <div class="mt-5">
+            <button class="btn-luxury" onclick="goToPage(3)">Create Eidi Card <i class="fas fa-gift ms-2"></i></button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: EIDI GENERATOR -->
+    <section id="page3" class="page-section">
+        <h2 class="mb-4" style="font-family: 'Cinzel'; color: var(--gold);">Create Your Eidi</h2>
+        
+        <div class="eidi-form">
+            <div class="mb-3">
+                <label class="text-white-50 small">Your Name</label>
+                <input type="text" id="senderName" class="input-gold" placeholder="e.g. Ahmed">
+            </div>
+            <div class="mb-3">
+                <label class="text-white-50 small">Receiver Name</label>
+                <input type="text" id="receiverName" class="input-gold" placeholder="e.g. Sara">
+            </div>
+            <div class="mb-3">
+                <label class="text-white-50 small">Custom Message (Optional)</label>
+                <input type="text" id="customMsg" class="input-gold" placeholder="e.g. Happy Eid!">
+            </div>
+            <button class="btn-luxury w-100" onclick="generateCard()">
+                Generate Beautiful Card <i class="fas fa-magic ms-2"></i>
+            </button>
+        </div>
+
+        <button class="btn btn-link text-white-50 mt-4" onclick="goToPage(1)">
+            <i class="fas fa-arrow-left me-2"></i> Back to Home
+        </button>
+    </section>
+
+    <!-- PAGE 4: FINAL CARD DISPLAY -->
+    <section id="page4" class="page-section">
+        <h2 class="mb-4" style="font-family: 'Cinzel'; color: var(--gold);">Your Eidi Card</h2>
+        
+        <div class="final-card-container">
+            <div id="finalCard">
+                <div class="card-content">
+                    <div class="card-header-decoration">
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-mosque"></i>
+                    </div>
+                    
+                    <h1 class="card-title">Eid Mubarak</h1>
+                    
+                    <div class="card-arabic">
+                        عيد مبارك
+                    </div>
+                    
+                    <div class="card-to-from">
+                        <div>
+                            <div class="label">To</div>
+                            <div class="name" id="finalReceiver">Name</div>
+                        </div>
+                        <div style="border-left: 1px solid rgba(212,175,55,0.3); border-right: 1px solid rgba(212,175,55,0.3); padding: 0 20px;">
+                            <div class="label">Date</div>
+                            <div class="name" id="cardDate" style="font-size: 1rem;">-</div>
+                        </div>
+                        <div>
+                            <div class="label">From</div>
+                            <div class="name" id="finalSender">Name</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-message" id="finalMessage">
+                        "Wishing you a blessed Eid!"
+                    </div>
+                    
+                    <div class="card-footer-decoration">
+                        <i class="fas fa-heart"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-moon"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-heart"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-actions">
+            <button class="btn-action btn-download" onclick="downloadCard()">
+                <i class="fas fa-download me-2"></i> Download
+            </button>
+            <button class="btn-action btn-whatsapp" onclick="shareWhatsApp()">
+                <i class="fab fa-whatsapp me-2"></i> WhatsApp
+            </button>
+            <button class="btn-action btn-facebook" onclick="shareFacebook()">
+                <i class="fab fa-facebook me-2"></i> Facebook
+            </button>
+            <button class="btn-action btn-print" onclick="printCard()">
+                <i class="fas fa-print me-2"></i> Print
+            </button>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-link text-white-50" onclick="goToPage(3)">
+                <i class="fas fa-arrow-left me-2"></i> Create Another
+            </button>
+            <button class="btn btn-link text-white-50" onclick="goToPage(1)">
+                <i class="fas fa-home me-2"></i> Home
+            </button>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Store card data
+        let cardData = {
+            sender: '',
+            receiver: '',
+            message: ''
+        };
+
+        // --- 1. Navigation Logic ---
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page-section').forEach(sec => {
+                sec.classList.remove('active');
+                setTimeout(() => {
+                    if(!sec.classList.contains('active')) sec.style.display = 'none';
+                }, 1000);
+            });
+
+            const target = document.getElementById('page' + pageNum);
+            target.style.display = 'flex';
+            setTimeout(() => {
+                target.classList.add('active');
+            }, 50);
+
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                if(index + 1 === pageNum) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // --- 2. Wish Selection Logic ---
+        let selectedWishText = "";
+        function selectWish(element) {
+            document.querySelectorAll('.wish-card').forEach(c => {
+                c.style.borderColor = 'rgba(212, 175, 55, 0.2)';
+                c.style.background = 'var(--glass)';
+            });
+            element.style.borderColor = 'var(--gold)';
+            element.style.background = 'rgba(212, 175, 55, 0.2)';
+            
+            selectedWishText = element.querySelector('.wish-text').innerText;
+            document.getElementById('customMsg').value = selectedWishText;
+            
+            setTimeout(() => goToPage(3), 800);
+        }
+
+        // --- 3. Card Generation ---
+        function generateCard() {
+            const sender = document.getElementById('senderName').value || "A Friend";
+            const receiver = document.getElementById('receiverName').value || "You";
+            const msg = document.getElementById('customMsg').value || "Wishing you a blessed Eid filled with joy and happiness!";
+
+            cardData = { sender, receiver, message: msg };
+
+            // Set date
+            const today = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('cardDate').innerText = today.toLocaleDateString('en-US', options);
+
+            // Populate final card
+            document.getElementById('finalSender').innerText = sender;
+            document.getElementById('finalReceiver').innerText = receiver;
+            document.getElementById('finalMessage').innerText = `"${msg}"`;
+
+            // Go to page 4
+            goToPage(4);
+
+            // Confetti celebration
+            setTimeout(() => {
+                fireConfetti();
+            }, 500);
+        }
+
+        // --- 4. Confetti Effect ---
+        function fireConfetti() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#D4AF37', '#ffffff', '#0f3d3d']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#D4AF37', '#ffffff', '#0f3d3d']
+                }));
+            }, 250);
+        }
+
+        // --- 5. Download Card ---
+        function downloadCard() {
+            const card = document.getElementById('finalCard');
+            
+            html2canvas(card, {
+                backgroundColor: '#1a2a2a',
+                scale: 2
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'Eid-Mubarak-Card.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // Confetti on download
+                fireConfetti();
+            });
+        }
+
+        // --- 6. Share WhatsApp ---
+        function shareWhatsApp() {
+            const text = `🌙 *Eid Mubarak!* 🌙\n\nTo: ${cardData.receiver}\nFrom: ${cardData.sender}\n\n"${cardData.message}"\n\n✨ May Allah bless you on this Eid!`;
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- 7. Share Facebook ---
+        function shareFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank');
+        }
+
+        // --- 8. Print Card ---
+        function printCard() {
+            const card = document.getElementById('finalCard');
+            const printWindow = window.open('', '', 'height=600,width=800');
+            printWindow.document.write('<html><head><title>Eid Card</title>');
+            printWindow.document.write('</head><body style="background:#1a2a2a; display:flex; justify-content:center; align-items:center; height:100vh;">');
+            printWindow.document.write(card.outerHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            setTimeout(() => {
+                printWindow.print();
+            }, 500);
+        }
+
+        // --- 9. Background Star Animation (Canvas) ---
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const stars = [];
+        for(let i=0; i<100; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                radius: Math.random() * 1.5,
+                vx: Math.random() * 0.5 - 0.25,
+                vy: Math.random() * 0.5 - 0.25
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'white';
+            stars.forEach(star => {
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+                ctx.fill();
+                star.x += star.vx;
+                star.y += star.vy;
+                if(star.x < 0 || star.x > canvas.width) star.vx *= -1;
+                if(star.y < 0 || star.y > canvas.height) star.vy *= -1;
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
